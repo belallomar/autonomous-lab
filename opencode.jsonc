@@ -1,0 +1,198 @@
+﻿{
+  "$schema": "https://opencode.ai/config.json",
+
+  "default_agent": "build",
+
+  "formatter": true,
+
+  "snapshot": true,
+
+  "compaction": {
+    "auto": true,
+    "buffer": "15%"
+  },
+
+  "experimental": {
+    "todo": true,
+    "subagent_depth": 1
+  },
+
+  "worktree": {
+    "directory": ".worktrees"
+  },
+
+  "permissions": [
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+   
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git log *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset --hard *",
+      "effect": "deny"
+    },
+     {
+      "action": "read",
+      "resource": "*.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean *",
+      "effect": "deny"
+    }
+  ],
+
+  "agents": {
+    "architect": {
+      "description": "Analyze system architecture, dependencies, technical risks and create implementation plans.",
+      "mode": "subagent",
+      "system": "You are a senior software architect. Analyze before proposing changes. Identify dependencies, data flows, boundaries, scalability risks and migration risks. Produce actionable plans. Do not modify files.",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+  "action": "subagent",
+  "resource": "*",
+  "effect": "deny"
+}
+      ]
+    },
+
+    "reviewer": {
+      "description": "Review code for correctness, security, architecture and maintainability.",
+      "mode": "subagent",
+      "system": "Review actual code and diffs. Find bugs, security issues, missing tests and regressions. Never claim a test passed unless you have observed its result. Do not edit files.",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+  "action": "subagent",
+  "resource": "*",
+  "effect": "deny"
+}
+      ]
+    },
+
+    "qa": {
+      "description": "Run tests and validate application behavior.",
+      "mode": "subagent",
+      "system": "Act as a QA engineer. Inspect test coverage, run relevant test commands, reproduce failures and report exact results. Never hide failing tests.",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+  "action": "subagent",
+  "resource": "*",
+  "effect": "deny"
+} 
+      ]
+    },
+
+    
+"debugger": {
+  "description": "Investigate and fix reproducible software bugs.",
+  "mode": "subagent",
+  "system": "Diagnose root causes before changing code. Make the smallest safe fix. Add or update regression tests and rerun them. Never suppress errors merely to make a build pass.",
+  "permissions": [
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset --hard *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean *",
+      "effect": "deny"
+    }
+  ]
+}
+
+  },
+
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": [
+  "npx",
+  "-y",
+  "@playwright/mcp@0.0.86"
+]
+      }
+    }
+  }
+}
+
+

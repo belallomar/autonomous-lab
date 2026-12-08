@@ -1,0 +1,33 @@
+﻿# Environment secrets
+.env
+.env.*
+!.env.example
+.envrc
+
+# Playwright generated artifacts
+.playwright-mcp/
+
+# OpenCode worktrees
+.worktrees/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build outputs
+coverage/
+dist/
+build/
+
+# Operating system
+.DS_Store
+Thumbs.db
